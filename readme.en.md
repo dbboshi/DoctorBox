@@ -30,9 +30,9 @@ A standalone floating meter. It does not live inside the DoctorBox window.
 - Live damage / healing / damage taken, with current and total shown side by side
 - Optional bottom row for deaths, interrupts, dispels and similar figures
 - Combat history and detail view: click any entry to see the ability breakdown
-- Death log, Mythic+ run summary, profiles and layout editing (the current profile can be reset to the addon defaults)
+- Death log, Mythic+ run summary, profiles and layout editing (the "Default" profile can be reset to the addon defaults)
 - **Its settings page lives inside DoctorBox**: the gear icon in the meter's title bar opens the Damage Meter tab directly
-- **One-click report**: the speaker button opens a menu — channels on top (say / guild / party / raid / instance), and a **data source** row below that expands rightwards on hover into a second-level panel: “total / current” × “damage / healing / damage taken / enemy damage taken / avoidable damage / interrupts / dispels / deaths” — 16 combinations. It then posts that total, the duration and **every player's** figure, one line each, with numbers formatted exactly like the panel. Channels that are unavailable right now are greyed out
+- **One-click report**: the speaker button opens a menu — channels on top (guild / party / raid / instance), and a **data source** row below that expands rightwards on hover into a second-level panel: “total / current” × “damage / healing / damage taken / enemy damage taken / avoidable damage / interrupts / dispels / deaths” — 16 combinations. It then posts that total, the duration and **every player's** figure, one line each, with numbers formatted exactly like the panel. Channels that are unavailable right now are greyed out
 
 ## Features
 

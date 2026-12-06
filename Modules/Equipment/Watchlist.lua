@@ -54,9 +54,11 @@ function addon:BuildWatchlistTab(parent)
     -- 注意：RIGHT 锚点必须带 y（TOPRIGHT），只给 "RIGHT" 会和 TOPLEFT 冲突，
     -- 框架会被重新居中，直接压到上面的文字上
     local boxBg = CreateFrame("Frame", nil, topBar, "BackdropTemplate")
-    boxBg:SetPoint("TOPLEFT", topBar, "TOPLEFT", 4, -50)
-    boxBg:SetPoint("TOPRIGHT", topBar, "TOPRIGHT", -8, -50)
-    boxBg:SetHeight(56)
+    -- 中文 12 号字的实际行高约 17-18，标签顶在 -32 时其底部会压到 -50；
+    -- 输入框再往下让 8 像素，并留出边框厚度（UI-Tooltip-Border 是向内的）
+    boxBg:SetPoint("TOPLEFT", topBar, "TOPLEFT", 4, -58)
+    boxBg:SetPoint("TOPRIGHT", topBar, "TOPRIGHT", -8, -58)
+    boxBg:SetHeight(50)
     boxBg:SetBackdrop({
         bgFile = "Interface\\ChatFrame\\ChatFrameBackground",
         edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
@@ -72,8 +74,10 @@ function addon:BuildWatchlistTab(parent)
     end
 
     local boxScroll = CreateFrame("ScrollFrame", nil, boxBg)
-    boxScroll:SetPoint("TOPLEFT", boxBg, "TOPLEFT", 6, -4)
-    boxScroll:SetPoint("BOTTOMRIGHT", boxBg, "BOTTOMRIGHT", -6, 4)
+    -- UI-Tooltip-Border 的边是向内的（edgeSize 12，内沿约 4px），
+    -- 文字只留 6px 会贴着上边框；顶部收到 -10 才有呼吸感
+    boxScroll:SetPoint("TOPLEFT", boxBg, "TOPLEFT", 9, -10)
+    boxScroll:SetPoint("BOTTOMRIGHT", boxBg, "BOTTOMRIGHT", -9, 6)
 
     local templateBox = CreateFrame("EditBox", nil, boxScroll)
     local boxWidth = boxScroll:GetWidth()

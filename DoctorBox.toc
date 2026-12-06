@@ -5,7 +5,7 @@
 ## Notes: Modular toolbox: loot handbook + damage meter
 ## Notes-zhCN: 模块化整合插件：装备手册 + 伤害统计
 ## Author: DoctorBox
-## Version: 0.2.2
+## Version: 0.2.3
 ## Category: Combat
 ## IconTexture: Interface\AddOns\DoctorBox\Media\logo.tga
 ## SavedVariables: DoctorBoxDB, DoctorBoxLootShared, DoctorBoxDamageGlobal

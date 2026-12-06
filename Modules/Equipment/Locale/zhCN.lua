@@ -13,7 +13,7 @@ addon.Locales.zhCN = L
 
 L["PREFIX"] = "大饼博士"
 L["ADDON_NAME"] = "大饼博士的装备速查手册"
-L["SLASH_HELP"] = "输入 /dl 打开装备速查手册（/dl help 查看全部命令）"
+L["SLASH_HELP"] = "输入 /dl 打开装备速查手册（默认快捷键：] 键）"
 L["SLASH_WATCH"] = "打开关注列表"
 L["SLASH_RELOAD"] = "重新抓取本版本的装备数据（地下城 + 团队副本）"
 L["SLASH_TEST"] = "切换测试模式（打印所有拾取信息）"

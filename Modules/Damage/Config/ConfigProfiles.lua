@@ -34,42 +34,64 @@ StaticPopupDialogs["LIGHTDMG_CONFIRM_DELETE"] = {
 
 StaticPopupDialogs["LIGHTDMG_RESET_PROFILE"] = {
     text = L.PROFILE_RESET_CONFIRM_FORMAT, button1 = L.OK, button2 = L.CANCEL,
-    OnAccept = function() ns:ResetCurrentProfile() end,
+    OnAccept = function() ns:ResetDefaultProfile() end,
     timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
 }
 
---- 把当前配置恢复成插件初始设置（= ns.defaults，含出厂烘焙的默认值）。
+local DEFAULT_PROFILE = "默认"
+
+--- 把「默认」配置恢复成插件初始设置（= ns.defaults，出厂烘焙的那套）。
+---   注意：固定作用于「默认」档案，不动当前正在使用的其他档案。
 ---   必须原地改这张表：ns.db 是指向它的代理，整体换表会让引用失效。
-function ns:ResetCurrentProfile()
-    local name = LightDamageDB and LightDamageDB.activeProfile
-    local profile = name and LightDamageGlobal and LightDamageGlobal.profiles
-        and LightDamageGlobal.profiles[name]
-    if type(profile) ~= "table" or type(ns.defaults) ~= "table" then return false end
+function ns:ResetDefaultProfile()
+    local G = LightDamageGlobal
+    if type(G) ~= "table" or type(G.profiles) ~= "table" or type(ns.defaults) ~= "table" then
+        return false
+    end
+
+    local profile = G.profiles[DEFAULT_PROFILE]
+    if type(profile) ~= "table" then
+        profile = {}
+        G.profiles[DEFAULT_PROFILE] = profile
+    end
 
     local fresh = CopyTable(ns.defaults)
     for k in pairs(profile) do profile[k] = nil end
     for k, v in pairs(fresh) do profile[k] = v end
 
-    -- 窗口位置由外壳另存了一份账号级记忆，重置时一并清掉，否则下次登录又被套回去
-    local shell = __dbx.addon
-    if shell and shell.db then shell.db.damageWindow = nil end
+    local active = LightDamageDB and LightDamageDB.activeProfile
+    local isActive = (active == DEFAULT_PROFILE)
 
-    if ns.UI then
-        pcall(function()
-            if ns.UI.ApplySceneWorkspace then
-                ns.UI:ApplySceneWorkspace((ns.state and ns.state.sceneKey) or "outdoor")
-            end
-            if ns.UI.Layout then ns.UI:Layout() end
-        end)
-    end
-    if ns.Config then
-        if ns.Config.RefreshSettingsVisuals then ns.Config:RefreshSettingsVisuals() end
-        if ns.Config.RefreshUI then ns.Config:RefreshUI() end
-        if ns.Config.RefreshProfilesPage then ns.Config:RefreshProfilesPage() end
-    end
+    -- 只有正在用「默认」时才需要重排窗口、刷新界面；
+    -- 用着别的档案时重排会把当前档案的窗口带偏
+    if isActive then
+        -- 窗口位置由外壳另存了一份账号级记忆，重置时一并清掉，否则下次登录又被套回去
+        local shell = __dbx.addon
+        if shell and shell.db then shell.db.damageWindow = nil end
 
-    local msg = L.PROFILE_RESET_DONE or "Profile restored to addon defaults."
-    print("|cff4cb8e8DoctorBox|r " .. msg)
+        if ns.UI then
+            pcall(function()
+                if ns.UI.ApplySceneWorkspace then
+                    ns.UI:ApplySceneWorkspace((ns.state and ns.state.sceneKey) or "outdoor")
+                end
+                if ns.UI.Layout then ns.UI:Layout() end
+            end)
+        end
+        if ns.Config then
+            if ns.Config.RefreshSettingsVisuals then ns.Config:RefreshSettingsVisuals() end
+            if ns.Config.RefreshUI then ns.Config:RefreshUI() end
+        end
+    end
+    if ns.Config and ns.Config.RefreshProfilesPage then ns.Config:RefreshProfilesPage() end
+
+    local prefix = "|cff4cb8e8DoctorBox|r "
+    local defaultName = L.DEFAULT or DEFAULT_PROFILE
+    if isActive then
+        print(prefix .. string.format(L.PROFILE_RESET_DONE or "%s restored.", defaultName))
+    else
+        print(prefix .. string.format(L.PROFILE_RESET_DONE_OTHER or "%s restored; %s untouched.",
+            defaultName, tostring(active)))
+    end
     return true
 end
 
@@ -113,12 +135,12 @@ function Config:RefreshProfilesPage()
     resetBtn:SetPoint("LEFT", createBtn, "RIGHT", 10, 0)
     self:FillBg(resetBtn, 0.32, 0.10, 0.10, 1); self:CreateBorder(resetBtn, 0.72, 0.28, 0.28, 1)
     local rt = resetBtn:CreateFontString(nil, "OVERLAY"); rt:SetFont(STANDARD_TEXT_FONT, 10, "OUTLINE"); rt:SetPoint("CENTER")
-    rt:SetText(L.PROFILE_RESET or "重置"); rt:SetTextColor(1, 0.48, 0.48)
+    rt:SetText(L.PROFILE_RESET or "重置默认"); rt:SetTextColor(1, 0.48, 0.48)
     resetBtn:SetScript("OnEnter", function() rt:SetTextColor(1, 1, 1) end)
     resetBtn:SetScript("OnLeave", function() rt:SetTextColor(1, 0.48, 0.48) end)
     resetBtn:SetScript("OnClick", function()
-        -- 文字里带 %s，把配置名当第一个参数传给 StaticPopup_Show 即可
-        StaticPopup_Show("LIGHTDMG_RESET_PROFILE", displayCurName)
+        -- 固定重置「默认」档案，所以弹窗里传的是「默认」而不是当前档案名
+        StaticPopup_Show("LIGHTDMG_RESET_PROFILE", L.DEFAULT or "默认")
     end)
 
     y = y - 35; y = self:H(inner, L.PROFILE_SAVED_PROFILES, y)

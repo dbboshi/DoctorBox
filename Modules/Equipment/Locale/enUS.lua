@@ -12,7 +12,7 @@ addon.Locales.enUS = L
 
 L["PREFIX"] = "DoctorLoot"          -- 聊天框前缀（/dl 提示）
 L["ADDON_NAME"] = "DoctorLoot"
-L["SLASH_HELP"] = "Type /dl to open the loot handbook (/dl help for all commands)"
+L["SLASH_HELP"] = "Type /dl to open the loot handbook (default hotkey: ])"
 L["SLASH_WATCH"] = "Open the watchlist"
 L["SLASH_RELOAD"] = "Re-fetch loot data for this patch (dungeons + raids)"
 L["SLASH_TEST"] = "Toggle test mode (prints all loot messages)"

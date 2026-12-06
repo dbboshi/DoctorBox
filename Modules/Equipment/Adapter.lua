@@ -125,6 +125,29 @@ if LD.ApplyHotkey and not LD._dbxHotkeyWrapped then
 end
 
 --------------------------------------------------------------
+-- 登录时补一次快捷键应用。
+--   原插件只在设置页里调用 ApplyHotkey（按键捕获 / 清除按钮），
+--   全新安装时模块存档里根本没有 hotkey，包装层虽然会用 "]" 兜底，
+--   但没有人去触发它 —— 结果就是首次安装后没有呼出键。
+--   登录后主动调一次：包装层按「账号存档 → "]"」的顺序取值，
+--   用户点过"清除"（存档里是 false）也不会被强行加回来。
+--------------------------------------------------------------
+local hotkeyBoot = CreateFrame("Frame")
+hotkeyBoot:RegisterEvent("PLAYER_LOGIN")
+hotkeyBoot:SetScript("OnEvent", function(self, event)
+    self:UnregisterEvent(event)
+    C_Timer.After(0.5, function()
+        if DoctorBox and DoctorBox.IsModuleEnabled
+            and not DoctorBox:IsModuleEnabled("loot") then
+            return
+        end
+        if LD and LD.ApplyHotkey then
+            pcall(LD.ApplyHotkey, LD)
+        end
+    end)
+end)
+
+--------------------------------------------------------------
 -- 切换语言会整个重建 DoctorLoot 主界面（新框架挂回 UIParent 中央）。
 -- 包一层重建函数，重建完立刻把新框架重新挂回模块区。
 --------------------------------------------------------------

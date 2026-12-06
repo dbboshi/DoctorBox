@@ -142,7 +142,16 @@ function Report:BuildLines()
     table.sort(list, function(a, b) return (a.amount or 0) > (b.amount or 0) end)
 
     local dur = tonumber(src.duration) or 0
-    local zone = select(1, GetInstanceInfo())
+    -- 地名：副本 / 团本 / 场景用副本名；野外用更精确的小地名
+    -- （GetInstanceInfo 在野外只给大陆名"东部王国"，GetZoneText 才是"诅咒之地"这种）
+    local zone
+    local inInstance, instanceType = select(1, IsInInstance())
+    if not inInstance or instanceType == "none" then
+        zone = GetZoneText and GetZoneText() or nil
+    end
+    if type(zone) ~= "string" or zone == "" then
+        zone = select(1, GetInstanceInfo())
+    end
     if type(zone) ~= "string" or zone == "" then
         zone = (GetZoneText and GetZoneText()) or ""
     end
@@ -184,7 +193,6 @@ end
 -- 频道
 --------------------------------------------------------------
 local CHANNELS = {
-    { id = "SAY",           key = "REPORT_CH_SAY",      fallback = "Say" },
     { id = "GUILD",         key = "REPORT_CH_GUILD",    fallback = "Guild" },
     { id = "PARTY",         key = "REPORT_CH_PARTY",    fallback = "Party" },
     { id = "RAID",          key = "REPORT_CH_RAID",     fallback = "Raid" },
@@ -279,7 +287,6 @@ local function RealGroupMembers()
 end
 
 local function ChannelAvailable(id)
-    if id == "SAY" then return true end
     if id == "GUILD" then return IsInGuild() and true or false end
     if id == "PARTY" then
         local subs = (GetNumSubgroupMembers and GetNumSubgroupMembers()) or 0
@@ -313,7 +320,7 @@ local function WarnSendFailure(err, channel)
     -- 把真实报错一并打出来，下次能直接定位
     Say((L.REPORT_FAILED or "Could not send the message.")
         .. " |cff888888" .. tostring(err) .. "|r")
-    if channel ~= "SAY" and channel ~= "GUILD" then
+    if channel ~= "GUILD" then
         local hint = L.REPORT_CH_NEED_GROUP
         if hint then Say(hint) end
     end
