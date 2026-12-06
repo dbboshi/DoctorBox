@@ -1,0 +1,68 @@
+## Interface: 120105, 120107
+## Title: DoctorBox
+## Title-zhCN: DoctorBox 整合工具箱
+## Title-enUS: DoctorBox
+## Notes: Modular toolbox: loot handbook + damage meter
+## Notes-zhCN: 模块化整合插件：装备手册 + 伤害统计
+## Author: DoctorBox
+## Version: 0.2.2
+## Category: Combat
+## IconTexture: Interface\AddOns\DoctorBox\Media\logo.tga
+## SavedVariables: DoctorBoxDB, DoctorBoxLootShared, DoctorBoxDamageGlobal
+## SavedVariablesPerCharacter: DoctorBoxLootChar, DoctorBoxLootLoop, DoctorBoxDamageChar
+## AddonCompartmentFunc: DoctorBox_OnCompartmentClick
+## AddonCompartmentFuncOnEnter: DoctorBox_OnCompartmentEnter
+## AddonCompartmentFuncOnLeave: DoctorBox_OnCompartmentLeave
+## X-Credits: 装备手册基于 DoctorLoot（大饼博士），伤害统计基于 Light Damage（Yishi）
+
+# ============================================================
+# 外壳
+# ============================================================
+Core\Bootstrap.lua
+Core\Locales\enUS.lua
+Core\Locales\zhCN.lua
+Core\Locale.lua
+Core\Theme.lua
+Core\Minimap.lua
+
+# ============================================================
+# 模块一：伤害统计（原 Light Damage 2.0.2）
+#   加载时就建立独立命名空间 Namespace_Damage，
+#   之后所有文件通过它取 ns，与原插件行为完全一致。
+# ============================================================
+Modules\Damage\_Namespace.lua
+Modules\Damage\Libs\embeds.xml
+Modules\Damage\Core\Core.xml
+Modules\Damage\DefaultProfile.lua
+Modules\Damage\Data\Data.xml
+Modules\Damage\UI\UI.xml
+Modules\Damage\Config\Config.xml
+Modules\Damage\Adapter.lua
+
+# ============================================================
+# 模块二：装备手册（原 DoctorLoot 2.6.4）
+# ============================================================
+Modules\Equipment\_Namespace.lua
+Modules\Equipment\Locale\enUS.lua
+Modules\Equipment\Locale\zhCN.lua
+Modules\Equipment\Locale\init.lua
+Modules\Equipment\Core.lua
+Modules\Equipment\ItemDB.lua
+Modules\Equipment\Data.lua
+Modules\Equipment\UI.lua
+Modules\Equipment\BrowseByStats.lua
+Modules\Equipment\BrowseByDungeon.lua
+Modules\Equipment\BrowseByRaid.lua
+Modules\Equipment\Watchlist.lua
+Modules\Equipment\RollHistory.lua
+Modules\Equipment\SpecLoot.lua
+Modules\Equipment\Settings.lua
+Modules\Equipment\LootMonitor.lua
+Modules\Equipment\MinimapButton.lua
+Modules\Equipment\Adapter.lua
+
+# ============================================================
+# 界面（最后加载：此时模块与适配器都已就绪）
+# ============================================================
+UI\Main.lua
+UI\Settings.lua
