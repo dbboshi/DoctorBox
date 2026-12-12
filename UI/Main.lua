@@ -14,7 +14,7 @@ local RAIL_W      = 152
 local TITLE_H     = 44
 local EDGE        = 8
 local RAIL_BTN_W  = 126
-local RAIL_BTN_H  = 72
+local RAIL_BTN_H  = 84   -- 长英文模块名会折两行，按钮留足高度，避免压到图标
 
 local SETTINGS_ID = "__settings"
 
@@ -66,6 +66,14 @@ local function StyleRailButton(btn, selected)
     end
 end
 
+-- 模块名现在是插件原名（LightDamageRebuild 这类英文很长）。
+-- 字号固定 12，不缩字；超宽就按按钮宽度自动换行，向上生长。
+-- 注意：不要在这里做 GetStringWidth 测量循环——它在初始化阶段会抛错，
+-- 一旦抛错整个 RefreshRail 中断，左侧栏就会整块空白。
+local function SetRailLabel(btn, text)
+    btn.label:SetText(text or "")
+end
+
 local function CreateRailButton(parent, id, iconTexture, text)
     -- 不具名：RefreshRail 会复用这些按钮，具名框架重复创建会直接报错
     local btn = CreateFrame("Button", nil, parent)
@@ -101,9 +109,12 @@ local function CreateRailButton(parent, id, iconTexture, text)
 
     btn.label = btn:CreateFontString(nil, "OVERLAY")
     btn.label:SetFont(STANDARD_TEXT_FONT, 12, "")
-    btn.label:SetPoint("BOTTOM", 0, 10)
-    btn.label:SetText(text)
+    -- 固定宽度 + 自动换行：长英文名折成两行，字号不变
+    btn.label:SetWidth(RAIL_BTN_W - 10)
+    btn.label:SetPoint("BOTTOM", 0, 8)
     btn.label:SetJustifyH("CENTER")
+    btn.label:SetJustifyV("BOTTOM")
+    SetRailLabel(btn, text)
 
     btn:SetScript("OnClick", function(self)
         if self.id == SETTINGS_ID then
@@ -149,7 +160,7 @@ function A:RefreshRail()
                 railPool[id] = btn
             end
             btn.icon:SetTexture(m.icon or T.ICON_GEAR)
-            btn.label:SetText(text)
+            SetRailLabel(btn, text)
             btn.tooltipTitle = text
             btn.tooltip = m.desc or (m.descKey and L[m.descKey]) or nil
             btn:ClearAllPoints()
@@ -317,6 +328,12 @@ local function CreateTitleBar(f)
     local gear = T.IconButton(bar, 26, T.ICON_GEAR, function() A:SelectSettings() end, L["TAB_SETTINGS"])
     gear:SetPoint("RIGHT", close, "LEFT", -4, 0)
     bar.gear = gear
+
+    -- 重载界面：与右侧两个按钮同尺寸(26)、同间距(4)，紧贴齿轮左边
+    local reload = T.IconButton(bar, 26, "Interface\\Buttons\\UI-RefreshButton",
+        function() ReloadUI() end, L["TAB_RELOAD"] or "重载界面")
+    reload:SetPoint("RIGHT", gear, "LEFT", -4, 0)
+    bar.reload = reload
 end
 
 function A:InitUI()
@@ -423,7 +440,11 @@ function A:InitUI()
         end
     end)
 
-    self:RefreshRail()
+    -- 侧栏单独保护：即使某个按钮出错，也不能让整个 InitUI 中断（否则左栏整块空白）
+    local railOK, railErr = pcall(self.RefreshRail, self)
+    if not railOK then
+        A:Print("|cffff5555侧栏刷新失败：|r" .. tostring(railErr))
+    end
 
     -- 恢复上次的页签
     local wanted = self.db.activeModule

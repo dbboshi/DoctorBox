@@ -8,12 +8,15 @@ __dbx.locales.enUS = {
     ADDON_SUBTITLE   = "All-in-one Toolbox",
     VERSION_FORMAT   = "v%s · %s",
 
-    MODULE_LOOT      = "Loot Handbook",
-    MODULE_DAMAGE    = "Damage Meter",
+    MODULE_LOOT      = "DoctorLoot",
+    MODULE_DAMAGE    = "LightDamageRebuild",
+    MODULE_TINY      = "TinyInspectRebuild",
     TAB_SETTINGS     = "Settings",
+    TAB_RELOAD       = "Reload UI (/reload)",
 
     MODULE_LOOT_DESC   = "Mythic+ / raid loot browser with watchlist and bonus-roll history.",
     MODULE_DAMAGE_DESC = "Live damage meter with history, deaths, interrupts and dispels.",
+    MODULE_TINY_DESC   = "Item level everywhere: tooltips, bags, bank, party/raid, mouseover and an enhanced inspect panel.",
 
     SETTINGS_TITLE        = "DoctorBox Settings",
     SETTINGS_MODULES      = "Modules",
@@ -22,7 +25,7 @@ __dbx.locales.enUS = {
     SETTINGS_SCALE        = "UI Scale",
     SETTINGS_RESET        = "Reset window position and size",
     SETTINGS_ABOUT        = "About",
-    ABOUT_BODY            = "DoctorBox is a modular addon shell.\nLoot Handbook is based on DoctorLoot by 大饼博士.\nDamage Meter is based on Light Damage by Yishi.\nThanks to both authors for open sourcing their work.",
+    ABOUT_BODY            = "DoctorBox is a modular addon shell: self-made or discontinued addons gathered into one window, one settings page and one saved-variables file.\n· DoctorLoot — loot handbook by 大饼博士\n· LightDamageRebuild — damage meter, rebuilt from Light Damage by Yishi\n· TinyInspectRebuild — item level everywhere, based on TinyInspect-Remake by 星野绫-罗宁\nThanks to all three authors.",
 
     MODULE_ENABLED   = "Enabled",
     MODULE_DISABLED  = "Disabled",

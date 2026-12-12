@@ -209,6 +209,8 @@ function A:BuildSettingsPanel(parent)
     about:SetJustifyH("LEFT")
     about:SetText(string.format("DoctorBox %s\n%s", A.version, L["ABOUT_BODY"]))
     about:SetTextColor(T.textDim[1], T.textDim[2], T.textDim[3])
+    -- 关于文字的行数会随模块增减变化，内容高度要跟着算，否则最后一行被裁掉
+    inner:SetHeight(math.max(560, math.abs(y - 30) + about:GetStringHeight() + 40))
 
     p:HookScript("OnShow", function()
         -- 尺寸可能变了，让滚动内容跟上

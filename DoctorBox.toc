@@ -1,19 +1,19 @@
-## Interface: 120105, 120107
+## Interface: 120107, 120105
 ## Title: DoctorBox
 ## Title-zhCN: DoctorBox 整合工具箱
 ## Title-enUS: DoctorBox
 ## Notes: Modular toolbox: loot handbook + damage meter
 ## Notes-zhCN: 模块化整合插件：装备手册 + 伤害统计
 ## Author: DoctorBox
-## Version: 0.2.3
+## Version: 0.2.4
 ## Category: Combat
 ## IconTexture: Interface\AddOns\DoctorBox\Media\logo.tga
-## SavedVariables: DoctorBoxDB, DoctorBoxLootShared, DoctorBoxDamageGlobal
+## SavedVariables: DoctorBoxDB, DoctorBoxLootShared, DoctorBoxTinyInspect, DoctorBoxDamageGlobal
 ## SavedVariablesPerCharacter: DoctorBoxLootChar, DoctorBoxLootLoop, DoctorBoxDamageChar
 ## AddonCompartmentFunc: DoctorBox_OnCompartmentClick
 ## AddonCompartmentFuncOnEnter: DoctorBox_OnCompartmentEnter
 ## AddonCompartmentFuncOnLeave: DoctorBox_OnCompartmentLeave
-## X-Credits: 装备手册基于 DoctorLoot（大饼博士），伤害统计基于 Light Damage（Yishi）
+## X-Credits: 装备手册基于 DoctorLoot（大饼博士），伤害统计基于 Light Damage（Yishi），装等观察基于 TinyInspect-Remake（星野绫-罗宁）
 
 # ============================================================
 # 外壳
@@ -30,36 +30,57 @@ Core\Minimap.lua
 #   加载时就建立独立命名空间 Namespace_Damage，
 #   之后所有文件通过它取 ns，与原插件行为完全一致。
 # ============================================================
-Modules\Damage\_Namespace.lua
-Modules\Damage\Libs\embeds.xml
-Modules\Damage\Core\Core.xml
-Modules\Damage\DefaultProfile.lua
-Modules\Damage\Data\Data.xml
-Modules\Damage\UI\UI.xml
-Modules\Damage\Config\Config.xml
-Modules\Damage\Adapter.lua
+Modules\LightDamageRebuild\_Namespace.lua
+Modules\LightDamageRebuild\Libs\embeds.xml
+Modules\LightDamageRebuild\Core\Core.xml
+Modules\LightDamageRebuild\DefaultProfile.lua
+Modules\LightDamageRebuild\Data\Data.xml
+Modules\LightDamageRebuild\UI\UI.xml
+Modules\LightDamageRebuild\Config\Config.xml
+Modules\LightDamageRebuild\Adapter.lua
 
 # ============================================================
 # 模块二：装备手册（原 DoctorLoot 2.6.4）
 # ============================================================
-Modules\Equipment\_Namespace.lua
-Modules\Equipment\Locale\enUS.lua
-Modules\Equipment\Locale\zhCN.lua
-Modules\Equipment\Locale\init.lua
-Modules\Equipment\Core.lua
-Modules\Equipment\ItemDB.lua
-Modules\Equipment\Data.lua
-Modules\Equipment\UI.lua
-Modules\Equipment\BrowseByStats.lua
-Modules\Equipment\BrowseByDungeon.lua
-Modules\Equipment\BrowseByRaid.lua
-Modules\Equipment\Watchlist.lua
-Modules\Equipment\RollHistory.lua
-Modules\Equipment\SpecLoot.lua
-Modules\Equipment\Settings.lua
-Modules\Equipment\LootMonitor.lua
-Modules\Equipment\MinimapButton.lua
-Modules\Equipment\Adapter.lua
+Modules\DoctorLoot\_Namespace.lua
+Modules\DoctorLoot\Locale\enUS.lua
+Modules\DoctorLoot\Locale\zhCN.lua
+Modules\DoctorLoot\Locale\init.lua
+Modules\DoctorLoot\Core.lua
+Modules\DoctorLoot\ItemDB.lua
+Modules\DoctorLoot\Data.lua
+Modules\DoctorLoot\UI.lua
+Modules\DoctorLoot\BrowseByStats.lua
+Modules\DoctorLoot\BrowseByDungeon.lua
+Modules\DoctorLoot\BrowseByRaid.lua
+Modules\DoctorLoot\Watchlist.lua
+Modules\DoctorLoot\RollHistory.lua
+Modules\DoctorLoot\SpecLoot.lua
+Modules\DoctorLoot\Settings.lua
+Modules\DoctorLoot\LootMonitor.lua
+Modules\DoctorLoot\MinimapButton.lua
+Modules\DoctorLoot\Adapter.lua
+
+# ============================================================
+# 模块三：装等观察（原 TinyInspect-Remake，作者：星野绫-罗宁）
+#   文件顺序与原作者 toc 一致；InspectGroupMember.lua 原版即未启用，这里同样不加载
+# ============================================================
+Modules\TinyInspectRebuild\_Namespace.lua
+Modules\TinyInspectRebuild\libs\lib.xml
+Modules\TinyInspectRebuild\locales\locales.xml
+Modules\TinyInspectRebuild\Options.lua
+Modules\TinyInspectRebuild\ItemBorder.lua
+Modules\TinyInspectRebuild\ItemLevel.lua
+Modules\TinyInspectRebuild\InspectCore.lua
+Modules\TinyInspectRebuild\InspectUnit.lua
+Modules\TinyInspectRebuild\InspectUnitStats.lua
+Modules\TinyInspectRebuild\InspectUnitGemAndEnchant.lua
+Modules\TinyInspectRebuild\InspectUnitSpecialization.lua
+Modules\TinyInspectRebuild\InspectMouse.lua
+Modules\TinyInspectRebuild\InspectParty.lua
+Modules\TinyInspectRebuild\InspectRaid.lua
+Modules\TinyInspectRebuild\PluginGreenState.lua
+Modules\TinyInspectRebuild\Adapter.lua
 
 # ============================================================
 # 界面（最后加载：此时模块与适配器都已就绪）

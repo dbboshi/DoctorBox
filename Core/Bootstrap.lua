@@ -224,7 +224,7 @@ bus:SetScript("OnEvent", function(_, event, arg1)
             -- 独立版还开着的话：存档已经分开了，但会重复挂事件、多出一个小地图按钮
             local checker = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
             if checker then
-                for _, name in ipairs({ "DoctorLoot", "LightDamage" }) do
+                for _, name in ipairs({ "DoctorLoot", "LightDamage", "TinyInspect-Remake" }) do
                     local ok, loaded = pcall(checker, name)
                     if ok and loaded then
                         A:Print("|cffffaa00检测到独立版 " .. name ..
@@ -253,6 +253,8 @@ SlashCmdList["DOCTORBOX"] = function(msg)
         A:Open("loot")
     elseif msg == "damage" or msg == "dps" or msg == "meter" then
         A:Open("damage")
+    elseif msg == "tinyinspect" or msg == "ti" or msg == "tiny" then
+        A:Open("tinyinspect")
     elseif msg == "settings" or msg == "config" then
         A:OpenSettings()
     elseif msg == "icon" or msg == "minimap" then
